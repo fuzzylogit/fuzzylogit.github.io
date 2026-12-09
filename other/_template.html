@@ -1,10 +1,14 @@
 <!doctype html>
+<!--
+  New post: copy this file to other/<slug>.html, fill in the placeholders,
+  then add it to the list in /other/index.html (and to the home page if it's recent).
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post title · Site Name</title>
-  <meta name="description" content="Example post.">
+  <title>TITLE · fuzzylogit</title>
+  <meta name="description" content="DESCRIPTION">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,40 +19,30 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="/">Site<span>Name</span></a>
+      <a class="logo" href="/">fuzzy<span>logit</span></a>
       <nav class="nav">
         <a href="/about/">about</a>
         <a href="/writing/">writing</a>
-        <a href="/hobby/" aria-current="page">hobby</a>
+        <a href="/other/" aria-current="page">other</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <div class="post-header">
-      <a class="back" href="/hobby/">← all hobby posts</a>
-      <h1>Post title</h1>
-      <div class="meta"><time datetime="2026-01-01">January 1, 2026</time><span class="tag">tag</span></div>
+      <a class="back" href="/other/">← all other posts</a>
+      <h1>TITLE</h1>
+      <div class="meta"><time datetime="YYYY-MM-DD">Month D, YYYY</time><span class="tag">TAG</span></div>
     </div>
     <div class="ornament">✦ ✦ ✦</div>
 
     <article class="prose">
-      <p>Opening paragraph. The first letter gets a drop cap.</p>
+      <p>Opening paragraph.</p>
 
       <figure>
-        <div class="thumb"><!-- <img src="/hobby/images/name.jpg" alt="Describe the photo"> --></div>
-        <figcaption>A caption for the photo.</figcaption>
+        <div class="thumb"><!-- <img src="/other/images/name.jpg" alt=""> --></div>
+        <figcaption>Caption.</figcaption>
       </figure>
-
-      <h2>Heading 2</h2>
-      <p>Body text with <a href="#">a link</a>.</p>
-
-      <div class="figure-pair">
-        <div class="thumb"></div>
-        <div class="thumb"></div>
-      </div>
-
-      <blockquote>A block quote.</blockquote>
     </article>
   </main>
 

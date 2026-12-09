@@ -2,10 +2,10 @@
 
 A static site template for GitHub Pages: plain HTML and CSS, no build step.
 
-- `index.html`: home page (hero, latest writing, latest hobby posts)
+- `index.html`: home page (hero, latest writing, latest other posts)
 - `about/`: about-me page
 - `writing/`: technical writing list, `example-post.html`, and `_template.html` for new posts
-- `hobby/`: hobby gallery, `example-post.html`, and `_template.html` for new posts
+- `other/`: other gallery, `example-post.html`, and `_template.html` for new posts
 - `assets/style.css`: all styling; colors are CSS variables at the top
 - `assets/main.js`: optional animations (skipped when the visitor prefers reduced motion)
 

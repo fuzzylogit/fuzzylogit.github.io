@@ -208,7 +208,7 @@ section { padding: 2.75rem 0; }
 }
 
 /* ==========================================================================
-   Pages: about, writing, hobby
+   Pages: about, writing, other
    ========================================================================== */
 
 /* list-page header (smaller cousin of .hero) */
@@ -224,7 +224,7 @@ section { padding: 2.75rem 0; }
 .more { margin: 1.25rem 0 0; text-align: right; font-style: italic; }
 .more a { text-decoration: none; }
 
-/* hobby gallery */
+/* other gallery */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
 .photo-card { padding: 0; }
 .photo-card .card-body { padding: 0.9rem 1.15rem 1.1rem; }
