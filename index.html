@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Name</title>
+  <meta name="description" content="Site description.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">Site<span>Name</span></a>
+      <nav class="nav">
+        <a href="/about/">about</a>
+        <a href="/writing/">writing</a>
+        <a href="/hobby/">hobby</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Eyebrow text</p>
+      <h1>Headline goes here, with a <span class="squiggle"><em>highlighted phrase</em></span>.</h1>
+      <p class="lede">A sentence or two of introduction text.</p>
+      <div class="links">
+        <a class="btn primary" href="/about/">About me</a>
+        <a class="btn" href="/writing/">Technical writing</a>
+        <a class="btn" href="/hobby/">Hobby</a>
+      </div>
+    </div>
+
+    <!-- Latest technical writing: keep the newest three here -->
+    <section>
+      <h2 class="section-title">Latest writing</h2>
+      <ul class="posts">
+        <li><time datetime="2026-01-01">Jan 1, 2026</time><a href="/writing/example-post.html">Post title</a><span class="tag">tag</span></li>
+        <li><time datetime="2026-01-01">Jan 1, 2026</time><a href="#">Post title</a><span class="tag">tag</span></li>
+        <li><time datetime="2026-01-01">Jan 1, 2026</time><a href="#">Post title</a><span class="tag">tag</span></li>
+      </ul>
+      <p class="more"><a href="/writing/">All writing →</a></p>
+    </section>
+
+    <!-- Latest hobby posts: keep the newest two or three here -->
+    <section>
+      <h2 class="section-title">From the hobby corner</h2>
+      <div class="gallery">
+        <a class="card photo-card" href="/hobby/example-post.html">
+          <div class="thumb"><!-- <img src="/hobby/images/name.jpg" alt=""> --></div>
+          <div class="card-body">
+            <h3>Post title</h3>
+            <p><time datetime="2026-01-01">Jan 1, 2026</time></p>
+          </div>
+        </a>
+        <a class="card photo-card" href="#">
+          <div class="thumb"><!-- <img src="/hobby/images/name.jpg" alt=""> --></div>
+          <div class="card-body">
+            <h3>Post title</h3>
+            <p><time datetime="2026-01-01">Jan 1, 2026</time></p>
+          </div>
+        </a>
+      </div>
+      <p class="more"><a href="/hobby/">All hobby posts →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Footer text</span>
+      <a href="#">Footer link</a>
+      <small class="credits">Set in <a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> by Undercase Type and <a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a> by Production Type, both under the SIL Open Font License.</small>
+    </div>
+  </footer>
+</body>
+</html>
