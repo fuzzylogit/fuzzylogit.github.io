@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
+import { getPosts } from "../../lib";
+
+const posts = await getPosts("other");
+---
+
+<Base title="Other" description="Other posts." nav="other">
+  <div class="page-header">
+    <p class="eyebrow">Other</p>
+    <!-- prettier-ignore -->
+    <h1>The things I make <span class="squiggle"><em>just for fun</em></span>.</h1>
+    <p class="lede">Coffee? Books? Hot/Cold Takes?</p>
+  </div>
+
+  <Gallery posts={posts} />
+</Base>

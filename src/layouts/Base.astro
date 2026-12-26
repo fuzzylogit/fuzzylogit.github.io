@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  nav?: "about" | "technical" | "other";
+  showNav?: boolean;
+  showFooter?: boolean;
+}
+const {
+  title,
+  description = "Site description.",
+  nav,
+  showNav = true,
+  showFooter = true,
+} = Astro.props;
+const fullTitle = title ? `${title} · fuzzylogit` : "fuzzylogit";
+// Nav links: `section` is the URL folder; `label` is the text shown in the top-right nav.
+const links = [
+  { section: "about", label: "about" },
+  { section: "technical", label: "technical" },
+  { section: "other", label: "other" },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    />
+    <script is:inline src="/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/">
+          fuzzy<span>logit</span>
+        </a>
+        {showNav && (
+          <nav class="nav">
+            {links.map((l) => (
+              <a href={`/${l.section}/`} aria-current={nav === l.section ? "page" : undefined}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    {showFooter && (
+      <footer class="site-footer">
+        <div class="wrap">
+          <span>I'm horrible at making websites. This site was made with the help of AI.</span>
+          <a href="https://x.com/fuzzylogit" rel="me">
+            @fuzzylogit on X
+          </a>
+          <small class="credits">
+            Set in <a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> by Undercase
+            Type and <a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a> by
+            Production Type, both under the SIL Open Font License.
+          </small>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

@@ -1,0 +1,8 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+# Markdown is left alone so code-block fences and prose wrap stay as written.
+*.md
+# Hand-formatted: one rule per line is intentional. Remove this line to let Prettier expand it.
+src/styles/global.css

@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import portrait from "../assets/portrait.png";
+---
+
+<Base title="About me" description="About me." nav="about">
+  <div class="page-header">
+    <p class="eyebrow">About me</p>
+    <!-- prettier-ignore -->
+    <h1>A little about <span class="squiggle"><em>who I am</em></span>.</h1>
+  </div>
+
+  <div class="about-grid">
+    <div class="portrait">
+      <!-- Astro resizes this and serves it as WebP. Swap the photo by replacing src/assets/portrait.png. -->
+      <Image src={portrait} alt="Portrait of me" width={416} densities={[1, 2]} />
+    </div>
+    <div class="prose">
+      <p>
+        I'm a researcher, engineer, and hobbyist with too many interests. This page isn't about what
+        I do for work but what I work on for fun.
+      </p>
+      <p>
+        I used to play a lot of CTFs during college mostly focusing on binary exploitation. It's
+        been a while, but I'm hoping to spend time hacking away at things.
+      </p>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2 class="section-title">Now</h2>
+    <ul class="facts">
+      <li>
+        <span>Working on</span>AI Sandboxing
+      </li>
+      <li>
+        <span>Learning</span>Browser Exploitation
+      </li>
+      <li>
+        <span>Reading</span>The House Witch by Delemhach
+      </li>
+    </ul>
+  </section>
+
+  <section class="about">
+    <h2 class="section-title">Elsewhere</h2>
+    <div class="links">
+      <a class="btn" href="https://x.com/fuzzylogit">
+        X
+      </a>
+      <a class="btn" href="https://github.com/fuzzylogit">
+        Github
+      </a>
+    </div>
+  </section>
+</Base>

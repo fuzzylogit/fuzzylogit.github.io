@@ -1,0 +1,4 @@
+# Ask all crawlers (search engines and AI bots) not to crawl any page on this site.
+# Well-behaved bots honor this; it is a request, not access control.
+User-agent: *
+Disallow: /

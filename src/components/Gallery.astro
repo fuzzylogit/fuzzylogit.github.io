@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { isoDate, shortDate } from "../lib";
+
+interface Props {
+  posts: CollectionEntry<"other">[];
+}
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 && <p class="empty">Nothing here yet.</p>}
+<div class="gallery">
+  {posts.map((p) => (
+    <a class="card photo-card" href={`/other/${p.id}/`}>
+      <div class="thumb">
+        {p.data.cover && <Image src={p.data.cover} alt={p.data.coverAlt} width={640} />}
+      </div>
+      <div class="card-body">
+        <h3>{p.data.title}</h3>
+        <p>
+          <time datetime={isoDate(p.data.date)}>{shortDate(p.data.date)}</time>
+        </p>
+      </div>
+    </a>
+  ))}
+</div>

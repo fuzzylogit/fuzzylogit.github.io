@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import { getPosts } from "../../lib";
+
+const posts = await getPosts("technical");
+// Group by year, newest year first.
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<Base title="Technical writing" description="Technical writing." nav="technical">
+  <div class="page-header">
+    <p class="eyebrow">Technical writing</p>
+    <!-- prettier-ignore -->
+    <h1>Notes, write-ups, and <span class="squiggle"><em>things I've learned</em></span>.</h1>
+    <p class="lede">Cyber + AI</p>
+  </div>
+
+  {years.length === 0 && <p class="empty">Nothing here yet.</p>}
+
+  {years.map((y) => (
+    <section>
+      <h2 class="section-title">{y}</h2>
+      <PostList posts={posts.filter((p) => p.data.date.getUTCFullYear() === y)} />
+    </section>
+  ))}
+</Base>

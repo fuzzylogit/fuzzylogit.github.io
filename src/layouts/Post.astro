@@ -1,0 +1,32 @@
+---
+import Base from "./Base.astro";
+import { isoDate, longDate, type Section } from "../lib";
+
+interface Props {
+  section: Section;
+  title: string;
+  description?: string;
+  date: Date;
+  tag?: string;
+}
+const { section, title, description, date, tag } = Astro.props;
+const back = section === "technical" ? "← all technical posts" : "← all other posts";
+---
+
+<Base title={title} description={description} nav={section}>
+  <div class="post-header">
+    <a class="back" href={`/${section}/`}>
+      {back}
+    </a>
+    <h1>{title}</h1>
+    <div class="meta">
+      <time datetime={isoDate(date)}>{longDate(date)}</time>
+      {tag && <span class="tag">{tag}</span>}
+    </div>
+  </div>
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <article class="prose">
+    <slot />
+  </article>
+</Base>

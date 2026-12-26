@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
+import Gallery from "../components/Gallery.astro";
+import { getPosts } from "../lib";
+
+const technical = (await getPosts("technical")).slice(0, 3);
+const other = (await getPosts("other")).slice(0, 3);
+---
+
+<Base>
+  <div class="hero">
+    <p class="eyebrow">☕️💻🛏️</p>
+    <!-- prettier-ignore -->
+    <h1>Hi, I'm <span class="squiggle"><em>fuzzylogit</em></span>.</h1>
+    <p class="lede">
+      I'm a security researcher with an interest in systems security and artificial intelligence.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="/about/">
+        About me
+      </a>
+      <a class="btn" href="/technical/">
+        Technical
+      </a>
+      <a class="btn" href="/other/">
+        Other
+      </a>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="section-title">Latest technical posts</h2>
+    <PostList posts={technical} />
+    <p class="more">
+      <a href="/technical/">All technical posts →</a>
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-title">Other things</h2>
+    <Gallery posts={other} />
+    <p class="more">
+      <a href="/other/">All other posts →</a>
+    </p>
+  </section>
+</Base>
